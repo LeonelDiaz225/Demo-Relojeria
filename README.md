@@ -2,6 +2,8 @@
 
 Aplicación web de demostración para **VÉRTICE HOROLOGÍA** / **KRONOS ATELIER**, una boutique ficticia de alta relojería minimalista suiza. Diseñada con estética editorial, tipografía contrastada (`Cormorant Garamond` + `Inter`) y funcionamiento 100% en cliente mediante datos mock tipados.
 
+[Ver Demo en Vivo](https://demo-relojeria-lyart.vercel.app/)
+
 ## Características
 
 - **Landing editorial:** Secciones de Hero, Catálogo, Colecciones (*Monolith*, *Équinoxe*, *Abyssos*), Atelier, Filosofía y Contacto.
