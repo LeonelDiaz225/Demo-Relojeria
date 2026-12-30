@@ -1,32 +1,47 @@
-# React + TypeScript + Vite
+# VÉRTICE HOROLOGÍA — Demo de Relojería Minimalista
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web de demostración para **VÉRTICE HOROLOGÍA** / **KRONOS ATELIER**, una boutique ficticia de alta relojería minimalista suiza. Diseñada con estética editorial, tipografía contrastada (`Cormorant Garamond` + `Inter`) y funcionamiento 100% en cliente mediante datos mock tipados.
 
-Currently, two official plugins are available:
+## Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Landing editorial:** Secciones de Hero, Catálogo, Colecciones (*Monolith*, *Équinoxe*, *Abyssos*), Atelier, Filosofía y Contacto.
+- **Catálogo y detalle de piezas:** Listado de relojes con vista rápida en modal (`WatchDetailModal`) incluyendo especificaciones técnicas y precios formateados en euros (`€`).
+- **Carrito persistente:** Drawer lateral (`CartDrawer`) gestionado con React Context (`CartContext`) y persistido en `localStorage`, acompañado de notificaciones toast (`ToastNotification`).
+- **Sin backend:** Toda la información de productos vive en `src/data/watches.ts` con tipos definidos en `src/types/watch.ts`.
 
-## React Compiler
+## Stack tecnológico
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React 19** + **TypeScript**
+- **Vite** + **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Lucide React** (iconografía)
+- **Framer Motion** (animaciones)
 
-## Expanding the Oxlint configuration
+## Estructura principal
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```text
+src/
+├── components/   # Navbar, Hero, CatalogSection, WatchCard, WatchDetailModal, CartDrawer, etc.
+├── context/      # CartContext (estado del carrito y persistencia en localStorage)
+├── data/         # Datos mock del catálogo (watches.ts)
+├── types/        # Definiciones TypeScript (watch.ts)
+└── utils/        # Formateo de moneda en euros (formatCurrency.ts)
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Comandos
+
+```bash
+# Instalar dependencias
+npm install
+
+# Servidor de desarrollo
+npm run dev
+
+# Compilar para producción (TypeScript + Vite)
+npm run build
+
+# Previsualizar el build de producción
+npm run preview
+
+# Ejecutar linter (oxlint)
+npm run lint
+```
